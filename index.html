@@ -154,10 +154,16 @@
     animation: pop .3s ease;
   }
   ul#list li:nth-child(even) { border-left-color: var(--red); }
-  @keyframes pop { from { transform: scale(.8); opacity: 0; } }
+  @keyframes pop { from { transform: scale(.9); } }
   li .gift { font-size: 1.6rem; }
   li .name { flex: 1; font-size: 1.1rem; font-weight: 700; word-break: break-word; }
   li .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; cursor: pointer; white-space: nowrap; }
+  li .stars .half {
+    background: linear-gradient(90deg, var(--gold) 50%, #e2d6b8 50%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  li .stars.top { color: var(--red); text-shadow: 0 0 6px rgba(200,16,46,.35); }
+  li .shops { display: flex; flex-direction: column; gap: .3rem; }
   li .shop {
     background: #ff9900; color: #111; font-weight: 900; text-decoration: none;
     padding: .35rem .7rem; border-radius: 8px; white-space: nowrap; font-size: .9rem;
@@ -238,8 +244,10 @@
     <input type="text" id="itemInput" placeholder="What do you wish for? 🎁" maxlength="80">
     <input type="text" id="linkInput" placeholder="Amazon link (optional) 🔗">
     <select id="wantLevel" title="How much do you want it?">
-      <option value="3">⭐⭐⭐ Really really want!</option>
-      <option value="2" selected>⭐⭐ Want a lot</option>
+      <option value="5">⭐⭐⭐⭐⭐ MOST wanted!</option>
+      <option value="4">⭐⭐⭐⭐ Really really want</option>
+      <option value="3" selected>⭐⭐⭐ Want a lot</option>
+      <option value="2">⭐⭐ Want it</option>
       <option value="1">⭐ Would be nice</option>
     </select>
     <button class="btn-add" id="addBtn">Add 🎄</button>
@@ -265,10 +273,11 @@
 <div id="toast"></div>
 
 <!-- When this is not null, the page is the parents' version: the list is built in and can't be edited. -->
-<script id="shared-data" type="application/json">{"note":"These are just test wishes. My real list is coming soon! 🎄","items":[{"name":"Test wish 1","link":"https://www.amazon.de/","stars":3,"gift":"🎁"},{"name":"Test wish 2","link":"","stars":2,"gift":"🧸"},{"name":"Test wish 3","link":"","stars":1,"gift":"🎮"}]}</script>
+<script id="shared-data" type="application/json">{"note":"","items":[{"name":"Second monitor (the same one as my main monitor) + a dual monitor arm to set it up vertically","stars":5,"gift":"🖥️"},{"name":"Steam Controller","links":[{"url":"https://store.steampowered.com/app/4165870/Steam_Controller/"}],"stars":4,"gift":"🎮"},{"name":"BoboVR D3 Charging Dock (without charger) + another B100 battery (these go together!)","links":[{"url":"https://www.bobovr.com/products/d3","label":"D3 Dock"},{"url":"https://www.bobovr.com/products/b100","label":"B100 Battery"}],"stars":3.5,"gift":"🔋"},{"name":"Sennheiser HD 599 SE headphones (3.5 mm cable, no USB needed)","links":[{"url":"https://geizhals.de/?fs=sennheiser+hd+599+se","label":"Prices"}],"stars":3.5,"gift":"🎧"},{"name":"Logitech G309 Lightspeed gaming mouse (works over Bluetooth)","links":[{"url":"https://geizhals.de/?fs=logitech+g309","label":"Prices"}],"stars":3.5,"gift":"🖱️"},{"name":"LEGO Batman Logo (76330)","links":[{"url":"https://www.lego.com/en-de/product/batman-logo-76330"}],"stars":3,"gift":"🧱"},{"name":"Red Dead Redemption 2 on Steam (the RDR1 + RDR2 bundle is cheaper!)","links":[{"url":"https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/"}],"stars":3,"gift":"🤠"},{"name":"GTA San Andreas (on Steam it comes in the GTA Trilogy Definitive Edition)","links":[{"url":"https://store.steampowered.com/app/1547000/"}],"stars":3,"gift":"🚗"}]}</script>
 
 <script>
   const SHARED = JSON.parse(document.getElementById('shared-data').textContent);
+  const MAX_STARS = 5;
   const gifts = ['🎁','🧸','🎮','🚲','⚽','🎨','📚','🪀','🚀','🦖','🎧','🛹','🧩','🍫'];
   const STORE = 'tomas-christmas-list';
   let state = SHARED || JSON.parse(localStorage.getItem(STORE) || 'null') || { note: '', items: [] };
@@ -306,10 +315,20 @@
 
       const s = document.createElement('span');
       s.className = 'stars';
-      s.textContent = '★'.repeat(item.stars) + '☆'.repeat(3 - item.stars);
+      const full = Math.floor(item.stars);
+      const half = item.stars - full >= 0.5 ? 1 : 0;
+      s.append('★'.repeat(full));
+      if (half) {
+        const h = document.createElement('span');
+        h.className = 'half'; h.textContent = '★';
+        s.append(h);
+      }
+      s.append('☆'.repeat(MAX_STARS - full - half));
+      s.title = item.stars + ' / ' + MAX_STARS;
+      if (item.stars >= MAX_STARS) s.classList.add('top');
       if (!SHARED) {
         s.title = 'Click to change';
-        s.onclick = () => { item.stars = item.stars % 3 + 1; save(); render(); };
+        s.onclick = () => { item.stars = Math.floor(item.stars) % MAX_STARS + 1; save(); render(); };
       }
 
       const d = document.createElement('button');
@@ -317,11 +336,24 @@
       d.onclick = () => { state.items.splice(i, 1); save(); render(); };
 
       li.append(g, n, s);
-      if (item.link) {
-        const a = document.createElement('a');
-        a.className = 'shop'; a.href = item.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.textContent = /amazon\.|amzn\./i.test(item.link) ? '🛒 Amazon' : '🛒 Link';
-        li.append(a);
+      const links = (item.links || (item.link ? [{ url: item.link }] : []))
+        .filter(l => /^https?:\/\//i.test(l.url));
+      if (links.length) {
+        const box = document.createElement('span');
+        box.className = 'shops';
+        for (const l of links) {
+          const a = document.createElement('a');
+          a.className = 'shop'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          const host = new URL(l.url).hostname;
+          a.textContent = '🛒 ' + (l.label || (
+              /amazon\.|amzn\./i.test(host) ? 'Amazon'
+            : /lego\.com$/i.test(host) ? 'LEGO'
+            : /steampowered\.com$/i.test(host) ? 'Steam'
+            : /bobovr\.com$/i.test(host) ? 'BoboVR'
+            : 'Link'));
+          box.append(a);
+        }
+        li.append(box);
       }
       li.append(d);
       listEl.appendChild(li);

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toma's Christmas List 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e;
+    --dark-red: #8b0a1f;
+    --green: #146b3a;
+    --gold: #f4c430;
+    --cream: #fff8e7;
+    --night: #0b1d3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(ellipse at top, #1d3b6e 0%, var(--night) 70%);
+    color: #222;
+    overflow-x: hidden;
+  }
+
+  /* ❄ snow */
+  .snowflake {
+    position: fixed;
+    top: -2rem;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    animation: fall linear infinite;
+    opacity: .85;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2.5rem 1rem 1rem;
+    color: white;
+  }
+  header h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    margin: 0;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(244,196,48,.6), 3px 3px 0 var(--dark-red);
+  }
+  header p { margin: .3rem 0 0; font-size: 1.15rem; opacity: .9; }
+  .countdown {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--red);
+    padding: .5rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 var(--dark-red);
+  }
+
+  /* 📜 letter */
+  .letter {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 1.5rem auto 3rem;
+    background: var(--cream);
+    border-radius: 18px;
+    padding: 2rem 2rem 2.5rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    border: 10px solid transparent;
+    border-image: repeating-linear-gradient(45deg, var(--red) 0 14px, white 14px 28px, var(--green) 28px 42px, white 42px 56px) 12;
+  }
+  .letter h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2.3rem;
+    color: var(--red);
+    margin: 0 0 .5rem;
+  }
+  .letter textarea {
+    width: 100%;
+    border: none;
+    background: repeating-linear-gradient(transparent 0 31px, #e6d8b5 31px 32px);
+    line-height: 32px;
+    font: inherit;
+    font-size: 1.1rem;
+    resize: vertical;
+    min-height: 96px;
+    outline: none;
+    color: #333;
+  }
+
+  .add-row {
+    display: flex;
+    gap: .5rem;
+    margin: 1.5rem 0 1rem;
+    flex-wrap: wrap;
+  }
+  .add-row input[type=text] {
+    flex: 1 1 220px;
+    padding: .8rem 1rem;
+    font: inherit;
+    font-size: 1.05rem;
+    border: 3px solid var(--green);
+    border-radius: 12px;
+    outline: none;
+  }
+  .add-row input[type=text]:focus { border-color: var(--red); }
+  .add-row select {
+    padding: .8rem;
+    font: inherit;
+    border: 3px solid var(--green);
+    border-radius: 12px;
+    background: white;
+  }
+  button {
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    padding: .8rem 1.3rem;
+    transition: transform .1s;
+  }
+  button:active { transform: translateY(3px); }
+  .btn-add { background: var(--green); color: white; box-shadow: 0 4px 0 #0b4024; }
+  .btn-send { background: var(--red); color: white; box-shadow: 0 4px 0 var(--dark-red); font-size: 1.2rem; }
+  .btn-share { background: var(--gold); color: var(--dark-red); box-shadow: 0 4px 0 #b8901c; font-size: 1.05rem; margin-top: 1rem; }
+  .actions small { display: block; color: #777; margin-top: .5rem; }
+
+  /* 👀 parents' view (the version uploaded to the website) */
+  .viewonly .add-row, .viewonly .del, .viewonly .actions { display: none !important; }
+  .viewonly li .stars { cursor: default; }
+  .viewonly #note { background: none; resize: none; }
+
+  ul#list { list-style: none; padding: 0; margin: 0; }
+  ul#list li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem .9rem;
+    margin-bottom: .6rem;
+    background: white;
+    border-radius: 12px;
+    border-left: 8px solid var(--green);
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    animation: pop .3s ease;
+  }
+  ul#list li:nth-child(even) { border-left-color: var(--red); }
+  @keyframes pop { from { transform: scale(.8); opacity: 0; } }
+  li .gift { font-size: 1.6rem; }
+  li .name { flex: 1; font-size: 1.1rem; font-weight: 700; word-break: break-word; }
+  li .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; cursor: pointer; white-space: nowrap; }
+  li .shop {
+    background: #ff9900; color: #111; font-weight: 900; text-decoration: none;
+    padding: .35rem .7rem; border-radius: 8px; white-space: nowrap; font-size: .9rem;
+  }
+  li .shop:hover { background: #ffad33; }
+  li .del { background: none; padding: .3rem .5rem; font-size: 1.2rem; opacity: .5; }
+  li .del:hover { opacity: 1; }
+  .empty { text-align: center; color: #888; font-style: italic; padding: 1rem; }
+
+  .sign {
+    margin-top: 1.8rem;
+    font-size: 1.15rem;
+  }
+  .sign strong {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2rem;
+    color: var(--green);
+  }
+  .actions { text-align: center; margin-top: 1.5rem; }
+
+  /* 🛷 sleigh */
+  #sleigh {
+    position: fixed;
+    top: 18%;
+    left: -300px;
+    font-size: 4rem;
+    z-index: 5;
+    pointer-events: none;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+  #sleigh.fly { visibility: visible; animation: fly 3.5s ease-in-out forwards; }
+  @keyframes fly {
+    0%   { left: -300px; transform: translateY(0) rotate(-5deg); }
+    50%  { transform: translateY(-60px) rotate(5deg); }
+    100% { left: 110vw; transform: translateY(-140px) rotate(-10deg); }
+  }
+  #toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(200%);
+    background: var(--gold);
+    color: var(--dark-red);
+    font-weight: 900;
+    padding: 1rem 1.6rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.4);
+    transition: transform .4s cubic-bezier(.3,1.6,.5,1);
+    z-index: 6;
+    text-align: center;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer { position: relative; z-index: 1; text-align: center; color: rgba(255,255,255,.6); padding-bottom: 2rem; }
+
+  @media print {
+    body { background: white; }
+    .snowflake, .add-row, .actions, .del, #sleigh, #toast, footer, .countdown { display: none !important; }
+    .letter { box-shadow: none; margin: 0 auto; }
+    header h1 { color: var(--red); text-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Toma's Christmas List</h1>
+  <p>🎅 Straight to the North Pole 🎅</p>
+  <div class="countdown" id="countdown">…</div>
+</header>
+
+<main class="letter">
+  <h2>Dear Santa,</h2>
+  <textarea id="note" placeholder="Write Santa a little note here... (Have you been good this year? 😇)"></textarea>
+
+  <div class="add-row">
+    <input type="text" id="itemInput" placeholder="What do you wish for? 🎁" maxlength="80">
+    <input type="text" id="linkInput" placeholder="Amazon link (optional) 🔗">
+    <select id="wantLevel" title="How much do you want it?">
+      <option value="3">⭐⭐⭐ Really really want!</option>
+      <option value="2" selected>⭐⭐ Want a lot</option>
+      <option value="1">⭐ Would be nice</option>
+    </select>
+    <button class="btn-add" id="addBtn">Add 🎄</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <div class="sign">
+    Love,<br>
+    <strong>Toma</strong> ❤️
+  </div>
+
+  <div class="actions">
+    <button class="btn-send" id="sendBtn">Send to Santa 🛷</button><br>
+    <button class="btn-share" id="shareBtn">📥 Make website file for Mom &amp; Dad</button>
+    <small>Downloads an index.html with your list inside. Upload that one to GitHub.</small>
+  </div>
+</main>
+
+<footer>Tip: click the stars to change how much you want something ✨</footer>
+
+<div id="sleigh">🦌🦌🦌🛷🎅</div>
+<div id="toast"></div>
+
+<!-- When this is not null, the page is the parents' version: the list is built in and can't be edited. -->
+<script id="shared-data" type="application/json">{"note":"These are just test wishes. My real list is coming soon! 🎄","items":[{"name":"Test wish 1","link":"https://www.amazon.de/","stars":3,"gift":"🎁"},{"name":"Test wish 2","link":"","stars":2,"gift":"🧸"},{"name":"Test wish 3","link":"","stars":1,"gift":"🎮"}],"savedAt":"2026-12-09T12:00:00.000Z"}</script>
+
+<script>
+  const SHARED = JSON.parse(document.getElementById('shared-data').textContent);
+  const gifts = ['🎁','🧸','🎮','🚲','⚽','🎨','📚','🪀','🚀','🦖','🎧','🛹','🧩','🍫'];
+  const STORE = 'tomas-christmas-list';
+  let state = SHARED || JSON.parse(localStorage.getItem(STORE) || 'null') || { note: '', items: [] };
+
+  if (SHARED) {
+    document.body.classList.add('viewonly');
+    document.getElementById('note').readOnly = true;
+    if (!SHARED.note) document.getElementById('note').style.display = 'none';
+    const when = SHARED.savedAt ? new Date(SHARED.savedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    document.querySelector('header p').textContent = '🎅 My wishes for Santa 🎅';
+    document.querySelector('footer').textContent = 'Made with ❤️ by Toma' + (when ? ' · updated ' + when : '');
+  }
+
+  const listEl = document.getElementById('list');
+  const input  = document.getElementById('itemInput');
+  const linkInput = document.getElementById('linkInput');
+  const level  = document.getElementById('wantLevel');
+  const note   = document.getElementById('note');
+
+  function save() { localStorage.setItem(STORE, JSON.stringify(state)); }
+
+  function render() {
+    listEl.innerHTML = '';
+    if (!state.items.length) {
+      listEl.innerHTML = '<li class="empty" style="border:none;box-shadow:none;background:none">Your list is empty — add your first wish! ✨</li>';
+      return;
+    }
+    state.items.forEach((item, i) => {
+      const li = document.createElement('li');
+
+      const g = document.createElement('span');
+      g.className = 'gift'; g.textContent = item.gift;
+
+      const n = document.createElement('span');
+      n.className = 'name'; n.textContent = item.name;
+
+      const s = document.createElement('span');
+      s.className = 'stars';
+      s.textContent = '★'.repeat(item.stars) + '☆'.repeat(3 - item.stars);
+      if (!SHARED) {
+        s.title = 'Click to change';
+        s.onclick = () => { item.stars = item.stars % 3 + 1; save(); render(); };
+      }
+
+      const d = document.createElement('button');
+      d.className = 'del'; d.textContent = '✖'; d.title = 'Remove';
+      d.onclick = () => { state.items.splice(i, 1); save(); render(); };
+
+      li.append(g, n, s);
+      if (item.link) {
+        const a = document.createElement('a');
+        a.className = 'shop'; a.href = item.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = /amazon\.|amzn\./i.test(item.link) ? '🛒 Amazon' : '🛒 Link';
+        li.append(a);
+      }
+      li.append(d);
+      listEl.appendChild(li);
+    });
+  }
+
+  function addItem() {
+    const name = input.value.trim();
+    if (!name) { input.focus(); return; }
+    let link = linkInput.value.trim();
+    if (link) {
+      if (!/^https?:\/\//i.test(link)) link = 'https://' + link;
+      try {
+        const u = new URL(link);
+        if (u.protocol !== 'https:' && u.protocol !== 'http:') throw 0;
+        link = u.href;
+      } catch { toast("That link doesn't look right 🤔"); linkInput.focus(); return; }
+    }
+    state.items.push({
+      name,
+      link,
+      stars: Number(level.value),
+      gift: gifts[Math.floor(Math.random() * gifts.length)]
+    });
+    input.value = ''; linkInput.value = '';
+    save(); render(); input.focus();
+  }
+
+  document.getElementById('addBtn').onclick = addItem;
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
+  linkInput.addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
+  note.value = state.note;
+  note.addEventListener('input', () => { state.note = note.value; save(); });
+
+  // 🛷 send!
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+  document.getElementById('sendBtn').onclick = () => {
+    if (!state.items.length) { toast('Add at least one wish first! 🎁'); return; }
+    const sl = document.getElementById('sleigh');
+    sl.classList.remove('fly'); void sl.offsetWidth; sl.classList.add('fly');
+    setTimeout(() => toast(`Ho ho ho! Santa got your list, Toma! 🎅 (${state.items.length} wish${state.items.length > 1 ? 'es' : ''})`), 1800);
+  };
+
+  // 📥 make a copy of this page with the list built in, for the website
+  document.getElementById('shareBtn').onclick = () => {
+    if (!state.items.length) { toast('Add some wishes first! 🎁'); return; }
+    const copy = document.documentElement.cloneNode(true);
+    copy.querySelectorAll('.snowflake').forEach(el => el.remove());
+    copy.querySelector('#list').innerHTML = '';
+    copy.querySelector('#toast').className = '';
+    copy.querySelector('#sleigh').className = '';
+    copy.querySelector('#shared-data').textContent =
+      JSON.stringify({ note: state.note, items: state.items, savedAt: new Date().toISOString() })
+        .replace(/</g, '\\u003c');
+    const html = '<!DOCTYPE html>\n' + copy.outerHTML;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = 'index.html';
+    a.click();
+    toast('Saved! Upload this index.html to GitHub 🎉');
+  };
+
+  // ⏳ countdown
+  function countdown() {
+    const now = new Date();
+    let xmas = new Date(now.getFullYear(), 11, 24); // Dec 24 (Christmas Eve)
+    if (now > new Date(now.getFullYear(), 11, 26)) xmas = new Date(now.getFullYear() + 1, 11, 24);
+    const days = Math.ceil((xmas - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    document.getElementById('countdown').textContent =
+      days > 0 ? `🎄 ${days} day${days > 1 ? 's' : ''} until Christmas Eve!` : '🎉 Merry Christmas! 🎉';
+  }
+  countdown();
+
+  // ❄ snow
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('div');
+    f.className = 'snowflake';
+    f.textContent = Math.random() > .5 ? '❄' : '•';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (Math.random() * 1.2 + .5) + 'rem';
+    f.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    f.style.animationDelay = -(Math.random() * 14) + 's';
+    document.body.appendChild(f);
+  }
+
+  render();
+</script>
+</body>
+</html>

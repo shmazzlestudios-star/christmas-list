@@ -265,7 +265,7 @@
 <div id="toast"></div>
 
 <!-- When this is not null, the page is the parents' version: the list is built in and can't be edited. -->
-<script id="shared-data" type="application/json">{"note":"These are just test wishes. My real list is coming soon! 🎄","items":[{"name":"Test wish 1","link":"https://www.amazon.de/","stars":3,"gift":"🎁"},{"name":"Test wish 2","link":"","stars":2,"gift":"🧸"},{"name":"Test wish 3","link":"","stars":1,"gift":"🎮"}],"savedAt":"2026-12-09T12:00:00.000Z"}</script>
+<script id="shared-data" type="application/json">{"note":"These are just test wishes. My real list is coming soon! 🎄","items":[{"name":"Test wish 1","link":"https://www.amazon.de/","stars":3,"gift":"🎁"},{"name":"Test wish 2","link":"","stars":2,"gift":"🧸"},{"name":"Test wish 3","link":"","stars":1,"gift":"🎮"}]}</script>
 
 <script>
   const SHARED = JSON.parse(document.getElementById('shared-data').textContent);
@@ -277,9 +277,8 @@
     document.body.classList.add('viewonly');
     document.getElementById('note').readOnly = true;
     if (!SHARED.note) document.getElementById('note').style.display = 'none';
-    const when = SHARED.savedAt ? new Date(SHARED.savedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     document.querySelector('header p').textContent = '🎅 My wishes for Santa 🎅';
-    document.querySelector('footer').textContent = 'Made with ❤️ by Toma' + (when ? ' · updated ' + when : '');
+    document.querySelector('footer').textContent = 'Made with ❤️ by Toma';
   }
 
   const listEl = document.getElementById('list');
@@ -379,7 +378,7 @@
     copy.querySelector('#toast').className = '';
     copy.querySelector('#sleigh').className = '';
     copy.querySelector('#shared-data').textContent =
-      JSON.stringify({ note: state.note, items: state.items, savedAt: new Date().toISOString() })
+      JSON.stringify({ note: state.note, items: state.items })
         .replace(/</g, '\\u003c');
     const html = '<!DOCTYPE html>\n' + copy.outerHTML;
     const a = document.createElement('a');

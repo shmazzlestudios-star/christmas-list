@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toma's Christmas List 🎄</title>
+<title>Lista de Crăciun a lui Toma 🎄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --red: #c8102e;
@@ -48,13 +48,24 @@
     color: white;
   }
   header h1 {
-    font-family: 'Mountains of Christmas', cursive;
+    font-family: 'Lobster', cursive;
     font-size: clamp(2.6rem, 8vw, 5rem);
     margin: 0;
     color: var(--gold);
     text-shadow: 0 0 18px rgba(244,196,48,.6), 3px 3px 0 var(--dark-red);
   }
   header p { margin: .3rem 0 0; font-size: 1.15rem; opacity: .9; }
+  .lang {
+    position: absolute; top: .8rem; right: .8rem;
+    display: flex; gap: .3rem; background: rgba(255,255,255,.12);
+    padding: .25rem; border-radius: 999px;
+  }
+  .lang button {
+    background: none; color: white; padding: .35rem .8rem; border-radius: 999px;
+    font-size: .9rem; box-shadow: none;
+  }
+  .lang button.on { background: var(--gold); color: var(--dark-red); }
+  @media (max-width: 520px) { header { padding-top: 3.5rem; } }
   .countdown {
     display: inline-block;
     margin-top: 1rem;
@@ -79,7 +90,7 @@
     border-image: repeating-linear-gradient(45deg, var(--red) 0 14px, white 14px 28px, var(--green) 28px 42px, white 42px 56px) 12;
   }
   .letter h2 {
-    font-family: 'Mountains of Christmas', cursive;
+    font-family: 'Lobster', cursive;
     font-size: 2.3rem;
     color: var(--red);
     margin: 0 0 .5rem;
@@ -156,7 +167,14 @@
   ul#list li:nth-child(even) { border-left-color: var(--red); }
   @keyframes pop { from { transform: scale(.9); } }
   li .gift { font-size: 1.6rem; }
-  li .name { flex: 1; font-size: 1.1rem; font-weight: 700; word-break: break-word; }
+  li .name { flex: 1 1 180px; min-width: 0; font-size: 1.1rem; font-weight: 700; overflow-wrap: anywhere; }
+  ul#list li { flex-wrap: wrap; }
+  @media (max-width: 520px) {
+    .letter { margin: 1rem .5rem 2rem; padding: 1.2rem 1rem 1.5rem; }
+    li .name { flex-basis: calc(100% - 3rem); font-size: 1rem; }
+    li .stars { margin-left: 2.35rem; }
+    li .shops { flex-direction: row; flex-wrap: wrap; }
+  }
   li .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; cursor: pointer; white-space: nowrap; }
   li .stars .half {
     background: linear-gradient(90deg, var(--gold) 50%, #e2d6b8 50%);
@@ -178,7 +196,7 @@
     font-size: 1.15rem;
   }
   .sign strong {
-    font-family: 'Mountains of Christmas', cursive;
+    font-family: 'Lobster', cursive;
     font-size: 2rem;
     color: var(--green);
   }
@@ -231,49 +249,53 @@
 <body>
 
 <header>
-  <h1>Toma's Christmas List</h1>
-  <p>🎅 Straight to the North Pole 🎅</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="ro">🇷🇴 Română</button>
+    <button data-lang="en">🇬🇧 English</button>
+  </div>
+  <h1 data-i18n="title">Lista de Crăciun a lui Toma</h1>
+  <p id="subtitle">🎅 Direct la Polul Nord 🎅</p>
   <div class="countdown" id="countdown">…</div>
 </header>
 
 <main class="letter">
-  <h2>Dear Santa,</h2>
-  <textarea id="note" placeholder="Write Santa a little note here... (Have you been good this year? 😇)"></textarea>
+  <h2 data-i18n="dear">Dragă Moș Crăciun,</h2>
+  <textarea id="note" data-i18n-ph="notePh" placeholder="Scrie-i lui Moș Crăciun un mesaj aici... (Ai fost cuminte anul ăsta? 😇)"></textarea>
 
   <div class="add-row">
-    <input type="text" id="itemInput" placeholder="What do you wish for? 🎁" maxlength="80">
-    <input type="text" id="linkInput" placeholder="Amazon link (optional) 🔗">
-    <select id="wantLevel" title="How much do you want it?">
-      <option value="5">⭐⭐⭐⭐⭐ MOST wanted!</option>
-      <option value="4">⭐⭐⭐⭐ Really really want</option>
-      <option value="3" selected>⭐⭐⭐ Want a lot</option>
-      <option value="2">⭐⭐ Want it</option>
-      <option value="1">⭐ Would be nice</option>
+    <input type="text" id="itemInput" data-i18n-ph="wishPh" placeholder="Ce îți dorești? 🎁" maxlength="80">
+    <input type="text" id="linkInput" data-i18n-ph="linkPh" placeholder="Link Amazon (opțional) 🔗">
+    <select id="wantLevel">
+      <option value="5" data-i18n="lvl5">⭐⭐⭐⭐⭐ Cel mai mult!</option>
+      <option value="4" data-i18n="lvl4">⭐⭐⭐⭐ Îmi doresc foarte, foarte mult</option>
+      <option value="3" data-i18n="lvl3" selected>⭐⭐⭐ Îmi doresc mult</option>
+      <option value="2" data-i18n="lvl2">⭐⭐ Îmi doresc</option>
+      <option value="1" data-i18n="lvl1">⭐ Ar fi drăguț</option>
     </select>
-    <button class="btn-add" id="addBtn">Add 🎄</button>
+    <button class="btn-add" id="addBtn" data-i18n="add">Adaugă 🎄</button>
   </div>
 
   <ul id="list"></ul>
 
   <div class="sign">
-    Love,<br>
+    <span data-i18n="love">Cu drag,</span><br>
     <strong>Toma</strong> ❤️
   </div>
 
   <div class="actions">
-    <button class="btn-send" id="sendBtn">Send to Santa 🛷</button><br>
-    <button class="btn-share" id="shareBtn">📥 Make website file for Mom &amp; Dad</button>
-    <small>Downloads an index.html with your list inside. Upload that one to GitHub.</small>
+    <button class="btn-send" id="sendBtn" data-i18n="send">Trimite la Moș Crăciun 🛷</button><br>
+    <button class="btn-share" id="shareBtn" data-i18n="share">📥 Fă fișierul pentru mama și tata</button>
+    <small data-i18n="shareHelp">Descarcă un index.html cu lista ta în el. Pe acela îl urci pe GitHub.</small>
   </div>
 </main>
 
-<footer>Tip: click the stars to change how much you want something ✨</footer>
+<footer id="footer">Sfat: apasă pe stele ca să schimbi cât de mult îți dorești ceva ✨</footer>
 
 <div id="sleigh">🦌🦌🦌🛷🎅</div>
 <div id="toast"></div>
 
 <!-- When this is not null, the page is the parents' version: the list is built in and can't be edited. -->
-<script id="shared-data" type="application/json">{"note":"","items":[{"name":"Second monitor (the same one as my main monitor) + a dual monitor arm to set it up vertically","stars":5,"gift":"🖥️"},{"name":"Steam Controller","links":[{"url":"https://store.steampowered.com/app/4165870/Steam_Controller/"}],"stars":4,"gift":"🎮"},{"name":"BoboVR D3 Charging Dock (without charger) + another B100 battery (these go together!)","links":[{"url":"https://www.bobovr.com/products/d3","label":"D3 Dock"},{"url":"https://www.bobovr.com/products/b100","label":"B100 Battery"}],"stars":3.5,"gift":"🔋"},{"name":"Sennheiser HD 599 SE headphones (3.5 mm cable, no USB needed)","links":[{"url":"https://geizhals.de/?fs=sennheiser+hd+599+se","label":"Prices"}],"stars":3.5,"gift":"🎧"},{"name":"Logitech G309 Lightspeed gaming mouse (works over Bluetooth)","links":[{"url":"https://geizhals.de/?fs=logitech+g309","label":"Prices"}],"stars":3.5,"gift":"🖱️"},{"name":"LEGO Batman Logo (76330)","links":[{"url":"https://www.lego.com/en-de/product/batman-logo-76330"}],"stars":3,"gift":"🧱"},{"name":"Red Dead Redemption 2 on Steam (the RDR1 + RDR2 bundle is cheaper!)","links":[{"url":"https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/"}],"stars":3,"gift":"🤠"},{"name":"GTA San Andreas (on Steam it comes in the GTA Trilogy Definitive Edition)","links":[{"url":"https://store.steampowered.com/app/1547000/"}],"stars":3,"gift":"🚗"}]}</script>
+<script id="shared-data" type="application/json">{"note":"","items":[{"name":"Un al doilea monitor (la fel ca monitorul meu principal) + un braț dublu pentru monitoare, ca să-l pun vertical","name_en":"Second monitor (the same one as my main monitor) + a dual monitor arm to set it up vertically","stars":5,"gift":"🖥️"},{"name":"Steam Controller","links":[{"url":"https://store.steampowered.com/app/4165870/Steam_Controller/"}],"stars":4,"gift":"🎮"},{"name":"Stația de încărcare BoboVR D3 (fără încărcător) + încă o baterie B100 (merg împreună!)","name_en":"BoboVR D3 Charging Dock (without charger) + another B100 battery (these go together!)","links":[{"url":"https://www.bobovr.com/products/d3","label":"Stația D3","label_en":"D3 Dock"},{"url":"https://www.bobovr.com/products/b100","label":"Bateria B100","label_en":"B100 Battery"}],"stars":3.5,"gift":"🔋"},{"name":"Căști Sennheiser HD 599 SE (cablu de 3,5 mm, fără USB)","name_en":"Sennheiser HD 599 SE headphones (3.5 mm cable, no USB needed)","links":[{"url":"https://geizhals.de/?fs=sennheiser+hd+599+se","label":"Prețuri","label_en":"Prices"}],"stars":3.5,"gift":"🎧"},{"name":"Mouse de gaming Logitech G309 Lightspeed (merge prin Bluetooth)","name_en":"Logitech G309 Lightspeed gaming mouse (works over Bluetooth)","links":[{"url":"https://geizhals.de/?fs=logitech+g309","label":"Prețuri","label_en":"Prices"}],"stars":3.5,"gift":"🖱️"},{"name":"LEGO Batman Logo (76330)","links":[{"url":"https://www.lego.com/en-de/product/batman-logo-76330"}],"stars":3,"gift":"🧱"},{"name":"Red Dead Redemption 2 pe Steam (pachetul RDR1 + RDR2 e mai ieftin!)","name_en":"Red Dead Redemption 2 on Steam (the RDR1 + RDR2 bundle is cheaper!)","links":[{"url":"https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/"}],"stars":3,"gift":"🤠"},{"name":"GTA San Andreas (pe Steam vine în GTA Trilogy Definitive Edition)","name_en":"GTA San Andreas (on Steam it comes in the GTA Trilogy Definitive Edition)","links":[{"url":"https://store.steampowered.com/app/1547000/"}],"stars":3,"gift":"🚗"}]}</script>
 
 <script>
   const SHARED = JSON.parse(document.getElementById('shared-data').textContent);
@@ -282,12 +304,94 @@
   const STORE = 'tomas-christmas-list';
   let state = SHARED || JSON.parse(localStorage.getItem(STORE) || 'null') || { note: '', items: [] };
 
+  // 🌍 Romanian / English
+  const STR = {
+    ro: {
+      pageTitle: 'Lista de Crăciun a lui Toma 🎄',
+      title: 'Lista de Crăciun a lui Toma',
+      subtitleEdit: '🎅 Direct la Polul Nord 🎅',
+      subtitleView: '🎅 Dorințele mele pentru Moș Crăciun 🎅',
+      dear: 'Dragă Moș Crăciun,',
+      notePh: 'Scrie-i lui Moș Crăciun un mesaj aici... (Ai fost cuminte anul ăsta? 😇)',
+      wishPh: 'Ce îți dorești? 🎁',
+      linkPh: 'Link Amazon (opțional) 🔗',
+      lvl5: '⭐⭐⭐⭐⭐ Cel mai mult!',
+      lvl4: '⭐⭐⭐⭐ Îmi doresc foarte, foarte mult',
+      lvl3: '⭐⭐⭐ Îmi doresc mult',
+      lvl2: '⭐⭐ Îmi doresc',
+      lvl1: '⭐ Ar fi drăguț',
+      add: 'Adaugă 🎄',
+      love: 'Cu drag,',
+      send: 'Trimite la Moș Crăciun 🛷',
+      share: '📥 Fă fișierul pentru mama și tata',
+      shareHelp: 'Descarcă un index.html cu lista ta în el. Pe acela îl urci pe GitHub.',
+      footerEdit: 'Sfat: apasă pe stele ca să schimbi cât de mult îți dorești ceva ✨',
+      footerView: 'Făcut cu ❤️ de Toma',
+      empty: 'Lista ta e goală — adaugă prima ta dorință! ✨',
+      clickToChange: 'Apasă ca să schimbi',
+      remove: 'Șterge',
+      badLink: 'Linkul ăsta nu pare bun 🤔',
+      needOne: 'Adaugă mai întâi cel puțin o dorință! 🎁',
+      needSome: 'Adaugă mai întâi niște dorințe! 🎁',
+      sent: n => `Ho ho ho! Moș Crăciun a primit lista ta, Toma! 🎅 (${n} ${n === 1 ? 'dorință' : 'dorințe'})`,
+      saved: 'Salvat! Urcă acest index.html pe GitHub 🎉',
+      days: d => d > 1 ? `🎄 Mai sunt ${d} zile până în Ajunul Crăciunului!` : d === 1 ? '🎄 Mâine e Ajunul Crăciunului!' : '🎉 Crăciun fericit! 🎉'
+    },
+    en: {
+      pageTitle: "Toma's Christmas List 🎄",
+      title: "Toma's Christmas List",
+      subtitleEdit: '🎅 Straight to the North Pole 🎅',
+      subtitleView: '🎅 My wishes for Santa 🎅',
+      dear: 'Dear Santa,',
+      notePh: 'Write Santa a little note here... (Have you been good this year? 😇)',
+      wishPh: 'What do you wish for? 🎁',
+      linkPh: 'Amazon link (optional) 🔗',
+      lvl5: '⭐⭐⭐⭐⭐ MOST wanted!',
+      lvl4: '⭐⭐⭐⭐ Really really want',
+      lvl3: '⭐⭐⭐ Want a lot',
+      lvl2: '⭐⭐ Want it',
+      lvl1: '⭐ Would be nice',
+      add: 'Add 🎄',
+      love: 'Love,',
+      send: 'Send to Santa 🛷',
+      share: '📥 Make website file for Mom & Dad',
+      shareHelp: 'Downloads an index.html with your list inside. Upload that one to GitHub.',
+      footerEdit: 'Tip: click the stars to change how much you want something ✨',
+      footerView: 'Made with ❤️ by Toma',
+      empty: 'Your list is empty — add your first wish! ✨',
+      clickToChange: 'Click to change',
+      remove: 'Remove',
+      badLink: "That link doesn't look right 🤔",
+      needOne: 'Add at least one wish first! 🎁',
+      needSome: 'Add some wishes first! 🎁',
+      sent: n => `Ho ho ho! Santa got your list, Toma! 🎅 (${n} wish${n === 1 ? '' : 'es'})`,
+      saved: 'Saved! Upload this index.html to GitHub 🎉',
+      days: d => d > 1 ? `🎄 ${d} days until Christmas Eve!` : d === 1 ? '🎄 Christmas Eve is tomorrow!' : '🎉 Merry Christmas! 🎉'
+    }
+  };
+  const LANG_KEY = 'tomas-list-lang';
+  let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ro';
+  const t = key => STR[lang][key];
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t('pageTitle');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.getElementById('subtitle').textContent = t(SHARED ? 'subtitleView' : 'subtitleEdit');
+    document.getElementById('footer').textContent = t(SHARED ? 'footerView' : 'footerEdit');
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+    lang = b.dataset.lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyLang(); countdown(); render();
+  });
+
   if (SHARED) {
     document.body.classList.add('viewonly');
     document.getElementById('note').readOnly = true;
     if (!SHARED.note) document.getElementById('note').style.display = 'none';
-    document.querySelector('header p').textContent = '🎅 My wishes for Santa 🎅';
-    document.querySelector('footer').textContent = 'Made with ❤️ by Toma';
   }
 
   const listEl = document.getElementById('list');
@@ -301,7 +405,7 @@
   function render() {
     listEl.innerHTML = '';
     if (!state.items.length) {
-      listEl.innerHTML = '<li class="empty" style="border:none;box-shadow:none;background:none">Your list is empty — add your first wish! ✨</li>';
+      listEl.innerHTML = '<li class="empty" style="border:none;box-shadow:none;background:none">' + t('empty') + '</li>';
       return;
     }
     state.items.forEach((item, i) => {
@@ -311,7 +415,8 @@
       g.className = 'gift'; g.textContent = item.gift;
 
       const n = document.createElement('span');
-      n.className = 'name'; n.textContent = item.name;
+      n.className = 'name';
+      n.textContent = (lang === 'en' && item.name_en) ? item.name_en : item.name;
 
       const s = document.createElement('span');
       s.className = 'stars';
@@ -327,12 +432,12 @@
       s.title = item.stars + ' / ' + MAX_STARS;
       if (item.stars >= MAX_STARS) s.classList.add('top');
       if (!SHARED) {
-        s.title = 'Click to change';
+        s.title = t('clickToChange');
         s.onclick = () => { item.stars = Math.floor(item.stars) % MAX_STARS + 1; save(); render(); };
       }
 
       const d = document.createElement('button');
-      d.className = 'del'; d.textContent = '✖'; d.title = 'Remove';
+      d.className = 'del'; d.textContent = '✖'; d.title = t('remove');
       d.onclick = () => { state.items.splice(i, 1); save(); render(); };
 
       li.append(g, n, s);
@@ -345,7 +450,7 @@
           const a = document.createElement('a');
           a.className = 'shop'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
           const host = new URL(l.url).hostname;
-          a.textContent = '🛒 ' + (l.label || (
+          a.textContent = '🛒 ' + ((lang === 'en' && l.label_en) || l.label || (
               /amazon\.|amzn\./i.test(host) ? 'Amazon'
             : /lego\.com$/i.test(host) ? 'LEGO'
             : /steampowered\.com$/i.test(host) ? 'Steam'
@@ -370,7 +475,7 @@
         const u = new URL(link);
         if (u.protocol !== 'https:' && u.protocol !== 'http:') throw 0;
         link = u.href;
-      } catch { toast("That link doesn't look right 🤔"); linkInput.focus(); return; }
+      } catch { toast(t('badLink')); linkInput.focus(); return; }
     }
     state.items.push({
       name,
@@ -395,15 +500,15 @@
     setTimeout(() => t.classList.remove('show'), 4000);
   }
   document.getElementById('sendBtn').onclick = () => {
-    if (!state.items.length) { toast('Add at least one wish first! 🎁'); return; }
+    if (!state.items.length) { toast(t('needOne')); return; }
     const sl = document.getElementById('sleigh');
     sl.classList.remove('fly'); void sl.offsetWidth; sl.classList.add('fly');
-    setTimeout(() => toast(`Ho ho ho! Santa got your list, Toma! 🎅 (${state.items.length} wish${state.items.length > 1 ? 'es' : ''})`), 1800);
+    setTimeout(() => toast(t('sent')(state.items.length)), 1800);
   };
 
   // 📥 make a copy of this page with the list built in, for the website
   document.getElementById('shareBtn').onclick = () => {
-    if (!state.items.length) { toast('Add some wishes first! 🎁'); return; }
+    if (!state.items.length) { toast(t('needSome')); return; }
     const copy = document.documentElement.cloneNode(true);
     copy.querySelectorAll('.snowflake').forEach(el => el.remove());
     copy.querySelector('#list').innerHTML = '';
@@ -417,7 +522,7 @@
     a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     a.download = 'index.html';
     a.click();
-    toast('Saved! Upload this index.html to GitHub 🎉');
+    toast(t('saved'));
   };
 
   // ⏳ countdown
@@ -426,9 +531,9 @@
     let xmas = new Date(now.getFullYear(), 11, 24); // Dec 24 (Christmas Eve)
     if (now > new Date(now.getFullYear(), 11, 26)) xmas = new Date(now.getFullYear() + 1, 11, 24);
     const days = Math.ceil((xmas - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-    document.getElementById('countdown').textContent =
-      days > 0 ? `🎄 ${days} day${days > 1 ? 's' : ''} until Christmas Eve!` : '🎉 Merry Christmas! 🎉';
+    document.getElementById('countdown').textContent = t('days')(days);
   }
+  applyLang();
   countdown();
 
   // ❄ snow
